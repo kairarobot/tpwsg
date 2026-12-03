@@ -8,7 +8,7 @@ Paintings available at The Gigantic Miniature Show 2026, [Deep Space Gallery](ht
 
 ## Reading it
 
-Scroll, swipe, or use the ↑ ↓ keys to turn one page at a time. Tap a poem to hear it another way. The poem never ends: after all twenty places it reshuffles and begins again.
+Click (or tap) the title, or press ↓, to begin. The pages stay closed until then, so the music (which browsers only allow after a click or key press) always starts with the poem. Then scroll, swipe, or use the ↑ ↓ keys to turn one page at a time. Tap a poem to hear it another way. The poem never ends: after all twenty places it reshuffles and begins again.
 
 ## Running it
 
