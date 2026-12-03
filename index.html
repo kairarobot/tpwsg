@@ -221,7 +221,8 @@
     -webkit-tap-highlight-color:transparent;
   }
   .lines:focus-visible{box-shadow:0 0 0 2px var(--mist)}
-  .lines{display:grid}
+  .lines{display:grid;font-size:var(--lfs,clamp(1.25rem,2vw,1.6rem)) !important}
+  .lines .l{white-space:nowrap}
   .lines .v{grid-area:1/1;display:block}
   .lines .v:not(.on){visibility:hidden;pointer-events:none}
   .lines .v:not(.on) .l{opacity:0 !important;transition:none !important}
@@ -311,10 +312,12 @@
   #sentinel{height:1px}
 
   @media (max-width:760px){
-    .stanza,.stanza.r{grid-template-columns:1fr;align-content:center;gap:1.6rem;padding:6vh 9vw;text-align:left}
+    .stanza,.stanza.r{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:1.6rem;padding:max(64px,9svh) 9vw 4svh;text-align:left}
+    .stanza figure{align-self:start}
     .stanza.r figure,.stanza.r .words{order:0;text-align:left;justify-self:start}
     figure{max-width:min(420px,42svh)}
     .words{max-width:none}
+    .lines{line-height:1.7}
     .again{opacity:.6 !important}
     .stanza:not(.show-hint) .again{display:none}
     #credits-tab{right:16px;top:14px;font-size:.88rem}
@@ -322,6 +325,7 @@
   }
   @media (max-width:760px) and (max-height:720px){
     figure{max-width:min(420px,36svh)}
+    .stanza,.stanza.r{padding-top:56px;gap:1.1rem}
     .lines{font-size:1.15rem}
     .place{margin-bottom:.8rem}
     .again{margin-top:1rem}
@@ -824,6 +828,35 @@ KICK.forEach(t=>document.addEventListener(t, kick, true));
 track.preload = "auto";
 start().then(ok=>{ if(ok) disarm(); });
 
+})();
+
+/* fit poem text so every line stays on one row (always three lines) */
+(function(){
+  const ctx = document.createElement("canvas").getContext("2d");
+  let ratio = 0;
+  function measure(){
+    ratio = 0;
+    document.querySelectorAll(".stanza .lines .l").forEach(l=>{
+      ctx.font = (l.classList.contains("first") ? "italic " : "") + "400 100px Lora, Georgia, serif";
+      ratio = Math.max(ratio, ctx.measureText(l.textContent).width / 100);
+    });
+  }
+  function fit(){
+    if(!ratio) measure();
+    const w = document.querySelector(".stanza .words");
+    if(!w || !ratio) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const mobile = innerWidth <= 760;
+    const max = (mobile ? 1.25 : Math.min(1.6, Math.max(1.25, innerWidth*0.02/rem))) * rem;
+    const fs = Math.min(max, (w.clientWidth - 2) / (ratio * 1.03));
+    document.documentElement.style.setProperty("--lfs", fs.toFixed(2) + "px");
+  }
+  window.fitLines = fit;
+  fit();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ ratio = 0; fit(); });
+  window.addEventListener("resize", fit);
+  new MutationObserver(()=>{ if(!document.documentElement.style.getPropertyValue("--lfs")) fit(); })
+    .observe(document.getElementById("poem") || document.body, {childList:true});
 })();
 </script>
 </body>
