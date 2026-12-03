@@ -22,10 +22,10 @@ It's a single static page with no build step.
 - `index.html`: the page, styles, the poem text, and all the interactions
 - `img/`: the twenty paintings and the sky background
 - `audio/restwell-soft.mp3`: the background music, softened
-- `fonts/`: Cormorant, under the SIL Open Font License (`fonts/OFL.txt`)
+- `fonts/`: Lora, under the SIL Open Font License (`fonts/OFL.txt`)
 
 To edit the poem, open `index.html` and look for `const PLACES` (the twenty places, three versions each) and `const INTERLUDES`.
 
 ## Rights
 
-Paintings and poems © Kaira Ray Villanueva. "restwell" © Raays. Cormorant © the Cormorant Project Authors, SIL Open Font License 1.1.
+Paintings and poems © Kaira Ray Villanueva. "restwell" © Raays. Lora © The Lora Project Authors, SIL Open Font License 1.1.
