@@ -3,7 +3,7 @@
 An endless, interactive poem in twenty places: twenty paintings, sixty short poems, and five interludes.
 
 Painted and written by **Kaira Ray Villanueva**.
-Music: ["restwell"](https://raaysofsound.bandcamp.com/album/innervzm-ii) by Raays, from *Innervzm II*.
+Music: ["restwell"](https://raaysofsound.bandcamp.com/album/innervzm-ii) by RAAYS, from *Innervzm II*.
 Paintings available at The Gigantic Miniature Show 2026, [Deep Space Gallery](https://www.artsy.net/partner/deep-space-gallery).
 
 ## Reading it
@@ -28,4 +28,4 @@ To edit the poem, open `index.html` and look for `const PLACES` (the twenty plac
 
 ## Rights
 
-Paintings and poems © Kaira Ray Villanueva. "restwell" © Raays. Lora © The Lora Project Authors, SIL Open Font License 1.1.
+Paintings and poems © Kaira Ray Villanueva. "restwell" © RAAYS. Lora © The Lora Project Authors, SIL Open Font License 1.1.
