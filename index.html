@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Places Where Sadness Goes</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f9fd">
 <style>
   @font-face{
     font-family:"Lora";
@@ -34,7 +39,6 @@
   }
 
   html{background:var(--paper)}
-  /* the soft blue sky photo, slowly drifting and breathing */
   #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   #sky .photo{
     position:absolute;inset:-12%;
@@ -50,7 +54,6 @@
   #sky .b1{width:62vmax;height:46vmax;left:-8vmax;top:22vh;animation:blob1 13s ease-in-out infinite alternate}
   #sky .b2{width:48vmax;height:36vmax;right:-10vmax;top:-12vh;opacity:.8;animation:blob2 11s ease-in-out infinite alternate}
   #sky .b3{width:40vmax;height:30vmax;left:30vw;bottom:-14vh;opacity:.7;animation:blob3 15s ease-in-out infinite alternate}
-  /* page-by-page breath: a white wash that thins and thickens */
   #sky .wash{
     position:absolute;inset:0;
     background:linear-gradient(to bottom, rgba(246,249,253,var(--wt,.6)), rgba(246,249,253,var(--wb,.6)));
@@ -73,7 +76,6 @@
   }
   #glow.on{opacity:1}
 
-  /* blinking white star cursor (drawn by the page, since browser cursors can't animate) */
   @media (hover:hover) and (pointer:fine){
     html, body, *{cursor:none !important}
   }
@@ -97,7 +99,6 @@
     60%{opacity:.9;transform:scale(1.08) rotate(0deg)}
   }
 
-  /* ---------- opening ---------- */
   header{
     min-height:100vh;min-height:100svh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -180,9 +181,7 @@
   @media (hover:none) and (pointer:coarse){ .hint .for-mouse{display:none} .hint .for-touch{display:inline} }
   @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-  /* ---------- stanzas ---------- */
   #poem{padding-bottom:0}
-  /* paged reading: one screen at a time */
   html{overflow:hidden;overscroll-behavior:none}
   body{overscroll-behavior:none;touch-action:none}
   .page{height:100vh;height:100svh;min-height:0 !important;overflow:hidden;box-sizing:border-box}
@@ -240,7 +239,6 @@
   .stanza.seen .lines:hover + .again,
   .stanza.seen.show-hint .again{opacity:.6}
 
-  /* interludes */
   .interlude{
     min-height:100vh;display:flex;align-items:center;justify-content:center;
     text-align:center;padding:10vh 10vw;
@@ -252,11 +250,9 @@
   .interlude.seen .l{opacity:1}
   .interlude .mark{display:block;margin:0 auto 2.2rem;width:9px;height:9px;border-radius:50%;background:var(--ink);opacity:.5}
 
-  /* hidden scrollbar (scrolling still works) */
   html{scrollbar-width:none;-ms-overflow-style:none}
   html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
-  /* credits tab + modal */
   #credits-tab{
     --tx:0;
     position:fixed;right:26px;top:20px;z-index:6;
@@ -383,12 +379,6 @@
 
 <script>
 (() => {
-/* ------------------------------------------------------------------
-   THE POEM
-   Each place has several versions of its stanza. One is chosen each
-   time the place comes around; tapping the words shows the next.
-   Edit freely: the first line of each version is set in italic blue.
-------------------------------------------------------------------- */
 const PLACES = [
   { id:"age", name:"Age", alt:"Tall blue bamboo stalks rising over a winding stream on white paper.",
     v:[
@@ -520,7 +510,6 @@ const INTERLUDES = [
   ["Look at what our hands","have held, some died,","some alive in heartbreak,","Look, our hands."]
 ];
 
-/* ------------------------------------------------------------------ */
 const poem = document.getElementById("poem");
 const sentinel = document.getElementById("sentinel");
 let lastLean = Math.random()<.5 ? -1 : 1, sameRun = 0;
@@ -540,22 +529,19 @@ const io = new IntersectionObserver(entries=>{
   }
 },{threshold:0.28});
 
-
 function makeStanza(place){
   total++;
   const s = document.createElement("section");
-  s.className = "page stanza l";   // painting always on the same side, words always beside it
+  s.className = "page stanza l";
   s.dataset.n = total;
   let vi = Math.floor(Math.random()*place.v.length);
   if(cycle===0) vi = 0;
-  // each painting leans just slightly, a little differently every time
-  const mag = .35 + Math.random()*1.35;          // a tiny lean, 0.35–1.7 degrees
-  // lean the other way from the last painting most of the time, and never three the same way in a row
+  const mag = .35 + Math.random()*1.35;
   let sign = Math.random() < .75 ? -lastLean : lastLean;
   if(sign === lastLean && sameRun >= 2) sign = -lastLean;
   sameRun = sign === lastLean ? sameRun + 1 : 1; lastLean = sign;
   const tilt = (sign*mag).toFixed(2);
-  const dx = 0, dy = 0;                          // no drift: the painting stays put
+  const dx = 0, dy = 0;
   s.innerHTML = `
     <figure style="--tilt:${tilt}deg;--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px">
       <img src="img/${place.id}.jpg" alt="${place.alt}" loading="lazy" decoding="async" width="960" height="1331">
@@ -609,7 +595,6 @@ function appendCycle(){
   prune();
 }
 
-// keep the page light: drop sections far above the reader
 function prune(){
   const kids = [...poem.children];
   if(kids.length <= 70) return;
@@ -624,22 +609,19 @@ new IntersectionObserver(entries=>{
   if(entries.some(e=>e.isIntersecting)) appendCycle();
 },{rootMargin:"0px 0px 2400px 0px"}).observe(sentinel);
 
-/* ---------- sky: the paper breathes between white and blue, page by page ---------- */
 const sky = document.getElementById("sky");
 const PAPER = [246,249,253], BLUE = [205,224,247];
 const mix = (k)=>"rgb("+PAPER.map((c,i)=>Math.round(c+(BLUE[i]-c)*k)).join(",")+")";
 let travelled = 0, shown = 0, lastY = window.scrollY, skyRunning = false;
 function skyTarget(){
-  // count distance travelled so the rhythm survives pruning jumps
   const y = window.scrollY, d = y - lastY; lastY = y;
   if(Math.abs(d) < innerHeight*3) travelled += d;
   if(!skyRunning){ skyRunning = true; requestAnimationFrame(skyFrame); }
 }
 function skyFrame(){
-  shown += (travelled - shown)*0.045;            // glide, so the colour drifts while the page fades
-  const ph = shown/(innerHeight*5)*Math.PI*2;    // one full breath every ~5 pages
+  shown += (travelled - shown)*0.045;
+  const ph = shown/(innerHeight*5)*Math.PI*2;
   const top = (1-Math.cos(ph))/2, bot = (1-Math.cos(ph+Math.PI*0.6))/2;
-  // white wash: thick (paper-white) at the bottom of the breath, thin (photo shows) at the top
   sky.style.setProperty("--wt", (0.6 - top*0.52).toFixed(3));
   sky.style.setProperty("--wb", (0.6 - bot*0.52).toFixed(3));
   if(Math.abs(travelled-shown) > 0.5) requestAnimationFrame(skyFrame); else skyRunning = false;
@@ -647,7 +629,6 @@ function skyFrame(){
 window.addEventListener("scroll", skyTarget, {passive:true});
 skyFrame();
 
-/* ---------- glow: the spot under the cursor lights up ---------- */
 const glow = document.getElementById("glow");
 let gx = innerWidth/2, gy = innerHeight/2, tx = gx, ty = gy, glowing = false, hideT = null;
 function glowLoop(){
@@ -668,14 +649,12 @@ document.addEventListener("pointermove", e=>{
 }, {passive:true});
 document.documentElement.addEventListener("mouseleave", glowOff);
 window.addEventListener("blur", glowOff);
-// on touch screens, a tap lights the spot briefly
 document.addEventListener("pointerdown", e=>{
   if(e.pointerType === "mouse") return;
   glowAt(e.clientX, e.clientY, true);
   clearTimeout(hideT); hideT = setTimeout(glowOff, 1400);
 }, {passive:true});
 
-/* ---------- star cursor ---------- */
 const starEl = document.getElementById("star");
 const fine = window.matchMedia("(hover:hover) and (pointer:fine)");
 document.addEventListener("pointermove", e=>{
@@ -687,7 +666,6 @@ document.addEventListener("pointermove", e=>{
 document.documentElement.addEventListener("mouseleave", ()=>starEl.classList.remove("on"));
 window.addEventListener("blur", ()=>starEl.classList.remove("on"));
 
-/* ---------- pager: one page per gesture, with a fade between ---------- */
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let turning = false, quietUntil = 0, lastWheel = 0, wheelSum = 0;
 const pages = ()=>[...document.querySelectorAll(".page")];
@@ -697,8 +675,6 @@ function currentIndex(){
   ps.forEach((p,i)=>{ const d = Math.abs(p.getBoundingClientRect().top); if(d < bd){ bd = d; best = i; } });
   return best;
 }
-// the title is the door: clicking it starts the music and turns to the first page
-// until then, the pages stay shut
 let begun = false;
 const beginEl = document.getElementById("begin");
 function flash(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -708,7 +684,7 @@ function begin(){
   if(typeof start === "function") start();
   setTimeout(()=>go(1), 450);
 }
-function nudge(){                       // tried to scroll before clicking the title
+function nudge(){
   flash(beginEl, "pressed");
   flash(document.querySelector(".hint"), "nudge");
 }
@@ -716,7 +692,6 @@ beginEl.addEventListener("click", begin);
 beginEl.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); begin(); } });
 function go(dir){
   if(!begun){
-    // a key press counts as a click to the browser, so the down keys can open it too
     if(dir > 0 && lastKeyDown && performance.now() - lastKeyDown < 60){ begin(); return; }
     nudge(); return;
   }
@@ -739,7 +714,6 @@ function turnTo(next){
   document.body.classList.add("turning");
   setTimeout(land, 560);
 }
-// mouse wheel / trackpad: one turn per gesture (wait for the gesture's momentum to settle)
 window.addEventListener("wheel", e=>{
   e.preventDefault();
   const now = performance.now(), gap = now - lastWheel; lastWheel = now;
@@ -748,7 +722,6 @@ window.addEventListener("wheel", e=>{
   wheelSum += e.deltaY;
   if(Math.abs(wheelSum) > 24){ const dir = Math.sign(wheelSum); wheelSum = Infinity; go(dir); }
 }, {passive:false});
-// keyboard
 let lastKeyDown = 0;
 document.addEventListener("keydown", e=>{
   if(document.getElementById("credits-modal").classList.contains("open")) return;
@@ -756,7 +729,6 @@ document.addEventListener("keydown", e=>{
   if(["ArrowDown","PageDown"," ","Spacebar"].includes(e.key)){ e.preventDefault(); go(1); }
   else if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); go(-1); }
 });
-// touch: a swipe up or down turns one page
 let ty0 = null;
 document.addEventListener("touchstart", e=>{ ty0 = e.touches[0].clientY; }, {passive:true});
 document.addEventListener("touchmove", e=>{ if(!e.target.closest("#credits-modal")) e.preventDefault(); }, {passive:false});
@@ -765,12 +737,10 @@ document.addEventListener("touchend", e=>{
   const dy = ty0 - e.changedTouches[0].clientY; ty0 = null;
   if(Math.abs(dy) > 40) go(Math.sign(dy));
 }, {passive:true});
-// keep the current page lined up if the window changes size
 window.addEventListener("resize", ()=>{ const p = pages()[currentIndex()]; if(p) window.scrollTo(0, p.getBoundingClientRect().top + window.scrollY); });
 if("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.scrollTo(0,0);
 
-/* ---------- credits modal ---------- */
 const tab = document.getElementById("credits-tab");
 const modal = document.getElementById("credits-modal");
 const closeBtn = modal.querySelector(".close");
@@ -796,7 +766,6 @@ closeBtn.addEventListener("click", closeCredits);
 modal.addEventListener("click", e=>{ if(e.target === modal) closeCredits(); });
 document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeCredits(); });
 
-/* ---------- music: "restwell" by RAAYS (Innervzm II, track 6) ---------- */
 const track = document.getElementById("track");
 let fadeTimer = null;
 function fadeTo(target, ms){
@@ -818,9 +787,6 @@ async function start(){
 const creditsPage = document.getElementById("credits");
 if(creditsPage) io.observe(creditsPage);
 
-// Play in the background automatically. Browsers only allow sound once the
-// reader has interacted, so try right away, then start on the first tap,
-// click or key press anywhere on the page.
 const KICK = ["pointerdown","touchend","keydown"];
 function kick(){ start().then(ok=>{ if(ok) disarm(); }); }
 function disarm(){ KICK.forEach(t=>document.removeEventListener(t, kick, true)); }
@@ -830,7 +796,6 @@ start().then(ok=>{ if(ok) disarm(); });
 
 })();
 
-/* fit poem text so every line stays on one row (always three lines) */
 (function(){
   const ctx = document.createElement("canvas").getContext("2d");
   let ratio = 0;
